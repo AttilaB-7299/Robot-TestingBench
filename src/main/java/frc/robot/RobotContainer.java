@@ -8,8 +8,10 @@ import frc.robot.handlers.Manager;
 import frc.robot.handlers.Manager.ManagerStates;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 public class RobotContainer {
+  private CommandXboxController controller = OI.driverController;
   public RobotContainer() {
     configureBindings();
   }
@@ -17,8 +19,10 @@ public class RobotContainer {
   private void configureBindings() {
     // Manager.getInstance().setDefaultCommand(new Drive(S_TestBench.getInstance(), OI.driverController));
     // Manager.getInstance().setState(OI.driverController.a(), ManagerStates.DRIVE);
-    Manager.getInstance().setState(OI.driverController.b(), ManagerStates.STOPPED);
-    Manager.getInstance().bindState(OI.driverController.a(), ManagerStates.DRIVE, ManagerStates.IDLE);
+    Manager.getInstance().setState(controller.b(), ManagerStates.STOPPED);
+    Manager.getInstance().setState(controller.a(), ManagerStates.DRIVE);
+    Manager.getInstance().setState(controller.y(), ManagerStates.IDLE);
+    // Manager.getInstance().bindState(OI.driverController.a(), ManagerStates.DRIVE, ManagerStates.IDLE);
     // Manager.getInstance().bindState(OI.driverController.a(), ManagerStates.DRIVE, ManagerStates.IDLE);
 
     // Manager.getInstance().bindState(OI.driverController.b(), ManagerStates.IDLE, ManagerStates.IDLE);
