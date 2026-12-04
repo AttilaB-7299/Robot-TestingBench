@@ -4,26 +4,24 @@
 
 package frc.robot;
 
-import frc.robot.commands.Drive;
-// import frc.robot.commands.TurnLeft;
-// import frc.robot.commands.TurnRight;
+import frc.robot.handlers.Manager;
+import frc.robot.handlers.Manager.ManagerStates;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.subsystems.Drivetrain;
 
 public class RobotContainer {
-  private final static CommandXboxController m_XboxController = new CommandXboxController(0);
-  private final static Drivetrain m_Drivetrain = new Drivetrain();
-
   public RobotContainer() {
     configureBindings();
   }
 
   private void configureBindings() {
-    m_Drivetrain.setDefaultCommand(new Drive(m_Drivetrain, m_XboxController));
-    // m_XboxController.a().whileTrue(new TurnLeft(m_Drivetrain));
-    // m_XboxController.y().whileTrue(new TurnRight(m_Drivetrain));
+    // Manager.getInstance().setDefaultCommand(new Drive(S_TestBench.getInstance(), OI.driverController));
+    // Manager.getInstance().setState(OI.driverController.a(), ManagerStates.DRIVE);
+    Manager.getInstance().setState(OI.driverController.b(), ManagerStates.STOPPED);
+    Manager.getInstance().bindState(OI.driverController.a(), ManagerStates.DRIVE, ManagerStates.IDLE);
+    // Manager.getInstance().bindState(OI.driverController.a(), ManagerStates.DRIVE, ManagerStates.IDLE);
+
+    // Manager.getInstance().bindState(OI.driverController.b(), ManagerStates.IDLE, ManagerStates.IDLE);
   }
 
 

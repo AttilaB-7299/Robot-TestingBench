@@ -15,9 +15,10 @@ package frc.robot;
 public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
+    public static final double DRIVER_DEADBAND = 0.05;
   }
   public static class CANConstants {
-    public static final int MOTOR_ID = 3;
+    public static final int MOTOR_ID = 4;
   }
 
 }

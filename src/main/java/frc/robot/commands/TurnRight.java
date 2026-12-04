@@ -1,12 +1,12 @@
 package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.subsystems.Drivetrain;
+import frc.robot.subsystems.S_TestBench;
 
 public class TurnRight extends Command{
-  private Drivetrain m_DriveTrain;
+  private S_TestBench m_DriveTrain;
 
-  public TurnRight(Drivetrain m_Drivetrain){
+  public TurnRight(S_TestBench m_Drivetrain){
     this.m_DriveTrain = m_Drivetrain;
   }
 
@@ -15,7 +15,7 @@ public class TurnRight extends Command{
 
   @Override
   public void execute() {
-    m_DriveTrain.tankDrive(-1);
+    m_DriveTrain.Drive(-1);
   }
 
   @Override
